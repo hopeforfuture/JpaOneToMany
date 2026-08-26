@@ -1,0 +1,30 @@
+package com.src.mapping.JpaOneToManyMapping.model;
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+import java.util.ArrayList;
+import java.util.List;
+
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+@Entity
+@Table(name = "departments")
+public class Department {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Integer id;
+    private String name;
+    @OneToMany(
+        mappedBy = "department",
+        cascade = CascadeType.ALL
+    )
+    private List<Employee> employees = new ArrayList<>();
+
+    public void addEmployee(Employee e){
+        employees.add(e);
+        e.setDepartment(this);
+    }
+}
